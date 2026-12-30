@@ -1,0 +1,6 @@
+{
+  "name": "SORP — Space Observation & Research Project",
+  "description": "Real-time astronomical observatory, expanded celestial object catalog, interactive space quiz with live leaderboard, sky observation logs, and community research hub powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

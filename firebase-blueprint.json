@@ -1,0 +1,342 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Public observatory profile, quiz aggregate metrics, watchlist, and observed celestial object IDs (no PII).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 2048 },
+        "bio": { "type": "string", "maxLength": 300 },
+        "role": { "type": "string", "enum": ["member", "researcher", "admin"] },
+        "isPublic": { "type": "boolean" },
+        "quizzesPlayed": { "type": "integer" },
+        "bestScore": { "type": "integer" },
+        "totalCorrect": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "watchlist": { "type": "array", "description": "Bounded list of up to 100 celestial object IDs" },
+        "observedIds": { "type": "array", "description": "Bounded list of up to 200 observed celestial object IDs" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "photoURL",
+        "bio",
+        "role",
+        "isPublic",
+        "quizzesPlayed",
+        "bestScore",
+        "totalCorrect",
+        "totalQuestions",
+        "watchlist",
+        "observedIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private PII and user interface preferences restricted strictly to the owner and admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "lang": { "type": "string", "enum": ["pl", "en"] },
+        "textSize": { "type": "string", "enum": ["s", "m", "l"] },
+        "reducedMotion": { "type": "boolean" },
+        "starryBg": { "type": "boolean" },
+        "quizCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "lang", "textSize", "reducedMotion", "starryBg", "quizCount", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted registry granting elevated administrative privileges for SORP moderation and catalog management.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "grantedBy", "createdAt"]
+    },
+    "CelestialObject": {
+      "title": "CelestialObject",
+      "description": "Live catalog entry for a celestial body, exoplanet, deep-sky object, or spacecraft.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "namePl": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Planet",
+            "Exoplanet",
+            "Dwarf planet",
+            "Moon",
+            "Star",
+            "Black hole",
+            "Neutron star",
+            "Galaxy",
+            "Nebula",
+            "Star cluster",
+            "Constellation",
+            "Comet",
+            "Asteroid",
+            "Small body",
+            "Spacecraft"
+          ]
+        },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "descriptionPl": { "type": "string", "minLength": 5, "maxLength": 1000 },
+        "distance": { "type": "string", "maxLength": 80 },
+        "diameter": { "type": "string", "maxLength": 80 },
+        "constellation": { "type": "string", "maxLength": 80 },
+        "discoveryYear": { "type": "string", "maxLength": 40 },
+        "magnitude": { "type": "string", "maxLength": 40 },
+        "temperature": { "type": "string", "maxLength": 60 },
+        "funFact": { "type": "string", "maxLength": 500 },
+        "funFactPl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "namePl",
+        "category",
+        "description",
+        "descriptionPl",
+        "distance",
+        "diameter",
+        "constellation",
+        "discoveryYear",
+        "magnitude",
+        "temperature",
+        "funFact",
+        "funFactPl",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Agency announcement or community research dispatch with optional compressed image.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 4, "maxLength": 4000 },
+        "category": { "type": "string", "enum": ["mission", "discovery", "event", "community"] },
+        "imageData": { "type": "string", "maxLength": 220000 },
+        "pinned": { "type": "boolean" },
+        "likesCount": { "type": "integer" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorPhoto": { "type": "string", "maxLength": 2048 },
+        "status": { "type": "string", "enum": ["published", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "description",
+        "category",
+        "imageData",
+        "pinned",
+        "likesCount",
+        "authorId",
+        "authorName",
+        "authorPhoto",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Per-user like marker atomically synchronized with parent Post.likesCount.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "userId", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Real-time comment attached to a specific post.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorPhoto": { "type": "string", "maxLength": 2048 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["active", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "postId",
+        "authorId",
+        "authorName",
+        "authorPhoto",
+        "text",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ObservationLog": {
+      "title": "ObservationLog",
+      "description": "Real-time astronomical sighting logged by an observer with equipment and sky seeing telemetry.",
+      "type": "object",
+      "properties": {
+        "objectId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "objectName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "objectCategory": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorPhoto": { "type": "string", "maxLength": 2048 },
+        "observedDate": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "equipment": { "type": "string", "enum": ["Naked Eye", "Binoculars", "Refractor", "Reflector / Dobsonian", "Astrophotography Rig", "Observatory Telescope"] },
+        "seeing": { "type": "integer" },
+        "notes": { "type": "string", "minLength": 2, "maxLength": 1500 },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "objectId",
+        "objectName",
+        "objectCategory",
+        "authorId",
+        "authorName",
+        "authorPhoto",
+        "observedDate",
+        "location",
+        "equipment",
+        "seeing",
+        "notes",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizScore": {
+      "title": "QuizScore",
+      "description": "Immutable space quiz attempt record used for live global leaderboard and user quiz history.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 2048 },
+        "score": { "type": "integer" },
+        "total": { "type": "integer" },
+        "percentage": { "type": "integer" },
+        "difficulty": { "type": "string", "enum": ["all", "beginner", "intermediate", "expert"] },
+        "isPublic": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "photoURL", "score", "total", "percentage", "difficulty", "isPublic", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "User report flagging a comment for administrative review.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "commentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "commentText": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "commentAuthorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "postId",
+        "commentId",
+        "commentText",
+        "commentAuthorName",
+        "reporterId",
+        "reporterName",
+        "reason",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable administrative action record for moderation and catalog changes.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "detail": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorName", "action", "detail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public observatory user profiles, quiz summaries, watchlist, and observed catalog IDs."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Strictly owner/admin-isolated PII and private preferences document (`info`)."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin role membership documents."
+    },
+    "/celestialObjects/{objectId}": {
+      "schema": { "$ref": "#/entities/CelestialObject" },
+      "description": "Live celestial catalog entries managed in real time."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Real-time SORP agency dispatches and community posts."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Atomic per-user like records synchronized with parent post likesCount."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Real-time post comment stream."
+    },
+    "/observations/{observationId}": {
+      "schema": { "$ref": "#/entities/ObservationLog" },
+      "description": "Real-time sky observation journal logs shared by observers."
+    },
+    "/quizScores/{scoreId}": {
+      "schema": { "$ref": "#/entities/QuizScore" },
+      "description": "Immutable space quiz attempt records powering the live global leaderboard."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Reported comments awaiting administrative triage."
+    },
+    "/adminLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Immutable audit log of administrative actions."
+    }
+  }
+}
